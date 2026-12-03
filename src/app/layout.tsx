@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { Raleway } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -19,6 +20,7 @@ import NewProjectAnnouncement from "@/components/new-project-announcement";
 import RouteChrome from "@/components/route-chrome";
 import FloatingSocialLinks from "@/components/floating-social-links";
 import AnalyticsEvents from "@/components/analytics-events";
+import NeksoraAnalytics from "@/components/neksora-analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -102,6 +104,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={font.className}>
+        <Script id="neksora-queue" strategy="beforeInteractive">
+          {`window.neksora = window.neksora || function () {
+            (window.neksora.q = window.neksora.q || []).push(Array.from(arguments));
+          };`}
+        </Script>
         <JsonLd data={[personJsonLd, websiteJsonLd]} />
         <SheetProvider />
         <RouteChrome><Navbar /></RouteChrome>
@@ -112,6 +119,7 @@ export default function RootLayout({
         <Toaster />
         <NewProjectAnnouncement />
         <GoogleAnalytics gaId="G-PXR24BFQ8T" />
+        <NeksoraAnalytics />
         <AnalyticsEvents />
       </body>
     </html>

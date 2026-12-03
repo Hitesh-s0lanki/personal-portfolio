@@ -4,12 +4,13 @@ import { sendGAEvent } from "@next/third-parties/google";
 
 type AnalyticsValue = string | number | boolean;
 
-/** Send only non-identifying interaction context to the existing GA4 tag. */
+/** Send only non-identifying interaction context to the configured analytics. */
 export function trackEvent(
   name: string,
   parameters: Record<string, AnalyticsValue> = {},
 ) {
-  if (typeof window === "undefined" || !window.dataLayer) return;
+  if (typeof window === "undefined") return;
 
-  sendGAEvent("event", name, parameters);
+  window.neksora?.("track", name, parameters);
+  if (window.dataLayer) sendGAEvent("event", name, parameters);
 }
